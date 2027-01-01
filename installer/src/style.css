@@ -1,0 +1,53 @@
+/* The palette and shapes are RomMArcade's (frontend/src/assets/arcade.css), so that both look like one family. */
+:root {
+  --bg: #0b1220; --bg-soft: #050a14; --panel: rgba(13, 21, 37, .78); --panel-2: rgba(24, 36, 58, .72); --panel-3: #1b2842;
+  --line: rgba(244, 248, 252, .1); --line-strong: rgba(244, 248, 252, .18);
+  --text: #f4f8fc; --muted: #b3bdcc; --muted-2: #8b97aa;
+  --cyan: #34f2e8; --on-accent: #04141a; --amber: #f5b83d; --green: #55f2a4; --red: #ff8b8b;
+  --font: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--bg-soft); }
+html, body, #app { height: 100%; }
+body { margin: 0; overflow: hidden; font: 15px/1.5 var(--font); color: var(--text); -webkit-font-smoothing: antialiased; user-select: none; cursor: default; }
+#app { position: relative; display: flex; flex-direction: column; }
+button, input { font: inherit; color: inherit; }
+button:disabled { cursor: default; }
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+
+.eyebrow { display: flex; align-items: center; gap: 9px; font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+.eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+.head { display: grid; gap: 6px; margin-bottom: 20px; }
+.head h2 { font-size: 30px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
+.head p { color: var(--muted); max-width: 68ch; }
+.panel { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); backdrop-filter: blur(18px); box-shadow: 0 18px 60px rgba(0, 0, 0, .4); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 650; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--line-strong); background: var(--panel-2); transition: background .15s, border-color .15s, transform .1s, box-shadow .2s;
+}
+.btn:hover:not(:disabled) { border-color: rgba(244, 248, 252, .34); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .45; }
+.btn.primary { border-color: transparent; background: var(--cyan); color: var(--on-accent); box-shadow: 0 0 0 0 transparent; }
+.btn.primary:hover:not(:disabled) { box-shadow: 0 6px 34px rgba(52, 242, 232, .38); }
+.btn.big { min-height: 54px; padding: 0 30px; font-size: 17px; border-radius: 12px; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover:not(:disabled) { color: var(--text); background: var(--panel-2); }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; margin-top: 20px; }
+.row .left { margin-right: auto; }
+.bad { display: flex; gap: 10px; align-items: flex-start; color: var(--red); user-select: text; }
+.bad svg { margin-top: 2px; }
+.bar { height: 6px; border-radius: 6px; background: rgba(244, 248, 252, .12); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #1b9bb4, var(--cyan)); transition: width .5s ease; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(244, 248, 252, .2); border-top-color: var(--cyan); animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.check { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--muted); }
+.check input { width: 18px; height: 18px; accent-color: var(--cyan); margin: 0; }
+.slide-enter-active, .slide-leave-active { transition: opacity .28s ease, transform .28s ease; }
+.slide-enter-from { opacity: 0; transform: translateY(14px); }
+.slide-leave-to { opacity: 0; transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) { .slide-enter-active, .slide-leave-active { transition: none; } }

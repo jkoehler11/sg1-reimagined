@@ -1,0 +1,3 @@
+# Textures of maps that a new version makes better, one line for each version: names as in content/hd without _c.png, with spaces between.
+# tools/build.py makes them again in a copy that was built before the line was there. Lines are only added, at the end.
+# Not for pictures of people and weapons (tools/people.py works on them), nor for those of metal.py and sky.py: a change of these tools is seen by itself.

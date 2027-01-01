@@ -1,0 +1,40 @@
+# A tag such as 0.1.0 makes a release: the setup for Linux (AppImage, .deb) and Windows (.exe), and the small update for those who have the game.
+# Nothing of the original game is needed or put in. By hand: Actions, Release, Run workflow, with a tag that is there.
+name: Release
+on:
+  push:
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to build
+        required: true
+permissions:
+  contents: write
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      # GitHub's machine comes with much that is not needed here, and too little room for Microsoft's libraries beside our packages.
+      - name: Make room
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/share/swift /opt/ghc /opt/hostedtoolcache
+          df -h /
+      - name: Make the packages
+        run: |
+          python3 tools/package.py --version "$TAG" --out out --only update
+          installer/build.sh ./package.sh "$TAG" ../out
+          cd out && sha256sum * > SHA256SUMS.txt && ls -l
+      - name: Make the release
+        run: |
+          sed -i "s/VERSION/$TAG/g" NOTES.md
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --verify-tag --title "Alliance Reimagined $TAG" --notes-file NOTES.md
+          gh release upload "$TAG" out/* --clobber
+          gh release edit "$TAG" --draft=false

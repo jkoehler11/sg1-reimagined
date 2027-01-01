@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Alliance Reimagined Setup",
+  "mainBinaryName": "alliance-reimagined-setup",
+  "version": "0.2.0",
+  "identifier": "io.github.jkoehler11.alliance-setup",
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1430",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Alliance Reimagined Setup",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 900,
+        "minHeight": 620,
+        "decorations": false,
+        "center": true,
+        "dragDropEnabled": true,
+        "backgroundColor": "#050a14"
+      }
+    ],
+    "security": { "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "jkoehler11",
+    "homepage": "https://github.com/jkoehler11/sg1-reimagined",
+    "category": "Game",
+    "shortDescription": "Builds Alliance Reimagined from your copy of the 2005 game",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+  }
+}

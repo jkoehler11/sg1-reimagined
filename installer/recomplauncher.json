@@ -1,0 +1,43 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Stargate SG-1: Alliance Reimagined",
+  "repo": "jkoehler11/sg1-reimagined",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of the December 2005 build (.7z, .zip or its folder)",
+      "help": "The archive as it was downloaded. It does not have to be unpacked.",
+      "formats": [{ "type": "file", "extensions": ["7z", "zip"] }, { "type": "folder" }]
+    }
+  ],
+  "prepare": {
+    "program": ["AllianceReimagined-setup-x86_64.AppImage", "AllianceReimagined.exe"],
+    "args": ["--prepare", "--game={input:game}", "--data", "{data}", "--level", "quick", "--missions", "none"],
+    "label": "Textures, faces, sound and maps from your copy",
+    "options": [
+      { "id": "high", "label": "High textures (recommended)", "note": "Needs a graphics card with Vulkan. Without this the textures are the quick ones.", "args": ["--level", "high"] },
+      { "id": "full", "label": "Full textures", "note": "The largest pictures. Takes several hours and needs much more space while it builds.", "default": false, "args": ["--level", "full"] },
+      { "id": "missions", "label": "All missions", "note": "Without this only the start of the story is built. The others can be added later: the game shows them and opens the setup for it.", "args": ["--missions", "all"] }
+    ],
+    "done": ["{data}/built"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["AllianceReimagined-setup-x86_64.AppImage", "AllianceReimagined.exe"],
+    "args": ["--play", "--data", "{data}"],
+    "opens": "game"
+  },
+  "saves": ["{data}/saves"],
+  "folders": {
+    "game": [{ "path": "{data}/game/original" }],
+    "logs": [{ "path": "{data}/game/content/build" }]
+  },
+  "actions": [{ "id": "logs", "label": "Open Build Logs", "open": "logs" }],
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.2" } },
+    "linux": { "glibc": "2.35", "graphics": { "vulkan": "1.2" } },
+    "minimum": { "os": "Windows 10 or 11, or Linux, 64-bit", "gpu": "A graphics card with Vulkan", "ram": "16 GB" },
+    "notes": "The game is built on your own computer, out of your own copy. That takes from about an hour to most of a day, depending on the textures and the computer, and fetches about 2 GB of free scans and tools. It can be stopped and goes on where it was."
+  }
+}

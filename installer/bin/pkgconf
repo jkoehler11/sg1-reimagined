@@ -1,0 +1,11 @@
+#!/bin/sh
+# linuxdeploy's GTK part copies the glib of the building system into the AppImage by its folder, past the list of what is to stay out.
+# For those two it gets an empty folder here; all other questions go to the real one. (From RomMArcade, packaging/ci/bin.)
+case "$1 $2" in
+"--variable=libdir gobject-2.0" | "--variable=libdir gio-2.0")
+	empty="${TMPDIR:-/tmp}/sg1-setup-empty"
+	mkdir -p "$empty"
+	printf '%s\n' "$empty"
+	;;
+*) exec pkg-config "$@" ;;
+esac

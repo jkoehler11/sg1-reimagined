@@ -1,0 +1,7 @@
+# Everything made from the game stays on this machine.
+/content/
+/.venv/
+__pycache__/
+/engine/
+.godot/
+/films/

@@ -1,0 +1,1 @@
+The readers of the original's files that tools/ needs: 24 files of the decompilation project, unchanged, under its licence (LICENSE, GPL 3). `inventory/` lists its classes and their properties. Changes are made there and copied here.

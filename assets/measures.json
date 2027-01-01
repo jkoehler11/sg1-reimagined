@@ -1,0 +1,89 @@
+{
+ "oneill": {
+  "cheek": 135.5,
+  "jaw": 122.5,
+  "nosew": 35,
+  "mouthw": 53.5,
+  "mouth": 67,
+  "ears": 162,
+  "open": 7.0,
+  "under": 98.5,
+  "chin": 111
+ },
+ "carter": {
+  "cheek": 131.5,
+  "jaw": 111.5,
+  "nosew": 31.5,
+  "mouthw": 51,
+  "nose": 41,
+  "mouth": 65,
+  "chin": 107,
+  "ears": 150,
+  "open": 9.9,
+  "under": 87,
+  "lips": [
+   7.5,
+   9.4
+  ]
+ },
+ "jackson": {
+  "cheek": 138,
+  "jaw": 120.5,
+  "nosew": 31.5,
+  "mouthw": 51,
+  "nose": 44,
+  "mouth": 68,
+  "chin": 118,
+  "ears": 167,
+  "open": 9.4,
+  "under": 105,
+  "lips": [
+   5.6,
+   7.8
+  ]
+ },
+ "tealc": {
+  "jaw": 132,
+  "nosew": 41,
+  "mouthw": 60,
+  "nose": 43,
+  "mouth": 67,
+  "chin": 117,
+  "ears": 166,
+  "open": 7.4,
+  "under": 106,
+  "cheek": 141
+ },
+ "hammond": {
+  "jaw": 136,
+  "mouthw": 46.5,
+  "mouth": 67.5,
+  "chin": 111,
+  "ears": 168,
+  "open": 7.8,
+  "under": 110,
+  "lips": [
+   6.6,
+   9.4
+  ]
+ },
+ "walter": {
+  "cheek": 138,
+  "jaw": 122,
+  "nosew": 36,
+  "mouthw": 49,
+  "nose": 45,
+  "mouth": 68,
+  "chin": 116,
+  "ears": 172,
+  "open": 9.6,
+  "under": 99
+ },
+ "doctor": {
+  "open": 10.8,
+  "lips": [
+   7.9,
+   9.2
+  ]
+ }
+}
