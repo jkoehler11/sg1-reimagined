@@ -5,6 +5,8 @@
 
 A fan remake of the cancelled game *Stargate SG-1: The Alliance* in Godot. The setup builds it on your own computer, out of your own copy of the December 2005 build: with new textures, faces, light and sound, and with the missions the 2005 build never had.
 
+**[See the website](https://jkoehler11.github.io/sg1-reimagined/)** for the trailer, screenshots and downloads.
+
 [![The trailer: ships over a planet, the gate opens, a fight with the Replicator queen](https://github.com/jkoehler11/sg1-reimagined/raw/media/trailer.webp)](https://github.com/jkoehler11/sg1-reimagined/raw/media/trailer.mp4)
 
 **[Download the trailer](https://github.com/jkoehler11/sg1-reimagined/raw/media/trailer.mp4)** (97 seconds, with sound, 53 MB)
