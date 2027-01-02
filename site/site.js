@@ -3,10 +3,12 @@
 
   // Texture levels and mission filter. A reload can bring back an earlier choice.
   const chosen = (name) => document.querySelector(`input[name=${name}]:checked`).value
+  const walls = { quick: 'img/level-quick.webp', high: 'img/level-high.webp', full: 'img/level-full.webp' }
+  const names = { quick: 'Quick', high: 'High', full: 'Full' }
   const level = () => {
     const name = chosen('level')
-    if (!$('wall').src.endsWith(`level-${name}.webp`)) $('wall').src = `img/level-${name}.webp`
-    $('wall').alt = `A painted temple wall with ${name[0].toUpperCase() + name.slice(1)} textures`
+    $('wall').src = walls[name]
+    $('wall').alt = `A painted temple wall with ${names[name]} textures`
   }
   const from = () => { $('list').dataset.show = chosen('from') }
   document.querySelector('.levels').addEventListener('change', level)
