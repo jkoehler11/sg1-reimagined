@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alliance Reimagined</title>
+<meta name="description" content="A fan remake of the cancelled game Stargate SG-1: The Alliance, built on your own PC from your own copy of the 2005 files. Very early alpha for Windows and Linux.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stargate SG-1: Alliance Reimagined">
+<meta property="og:description" content="A fan remake of the cancelled Stargate SG-1: The Alliance. Very early alpha for Windows and Linux.">
+<meta property="og:url" content="https://jkoehler11.github.io/sg1-reimagined/">
+<meta property="og:image" content="https://jkoehler11.github.io/sg1-reimagined/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <a class="brand" href="#main"><img src="img/icon.png" alt="" width="40" height="40"><span>Alliance Reimagined</span></a>
+  <nav aria-label="Main">
+    <a href="#trailer">Trailer</a>
+    <a href="#game">The game</a>
+    <a href="#missions">Missions</a>
+    <a href="#textures">Textures</a>
+    <a href="https://github.com/jkoehler11/sg1-reimagined">GitHub</a>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <img src="img/gate.webp" width="1920" height="1080" alt="SG-1 walking up the ramp into the open Stargate" fetchpriority="high">
+  <div class="band">
+    <h1><span>Stargate SG-1</span> Alliance Reimagined</h1>
+    <p class="lead">The Stargate game cancelled before release, remade by a fan. You lead SG-1 through 21 missions, built on your own PC from your own copy of the 2005 files.</p>
+    <p class="actions"><a class="btn" id="get" href="#download">Download</a><a class="btn ghost" href="#trailer">Watch the trailer</a></p>
+    <p class="fine">Very early alpha. Free, for Windows and Linux.</p>
+  </div>
+</section>
+
+<section class="band trailer" id="trailer" aria-labelledby="tr-h">
+  <h2 id="tr-h">See it running</h2>
+  <video controls playsinline preload="none" poster="img/trailer.webp" width="1920" height="1080" src="trailer.mp4" aria-label="The trailer, 97 seconds"></video>
+  <p class="fine">97 seconds, with sound, all filmed in the remake. Some of the lines and music were recorded for the original.</p>
+</section>
+
+<section class="band story" aria-labelledby="st-h">
+  <h2 id="st-h">A game from 2005 that never came out</h2>
+  <div>
+    <p>Perception was making <em>Stargate SG-1: The Alliance</em> when it lost its publisher in 2005. In January 2006 the game was reported cancelled. A build from December 2005 survived.</p>
+    <p>Alliance Reimagined reads that build and makes a new game of it in the Godot engine, with new textures, faces, light and sound. Where the old build had no map, the mission was made from scratch.</p>
+  </div>
+</section>
+
+<section class="game" id="game" aria-label="The game">
+  <article>
+    <img loading="lazy" src="img/queen.webp" width="1600" height="900" alt="The team firing at the Replicator queen, with the mini-map, the queen's health and the team's health on screen">
+    <div><h2>The whole team is with you</h2><p>You are O'Neill. Carter, Teal'c and Daniel fight beside you: point them at a target or send them into cover. Play in first or third person, with a controller or mouse and keyboard.</p></div>
+  </article>
+  <article>
+    <img loading="lazy" src="img/anubis.webp" width="1600" height="900" alt="Anubis, hooded, with a shifting grey shape where the face should be">
+    <div><h2>Scenes left on the disc</h2><p>The 2005 build holds speech that none of its maps plays, such as the opening with Anubis and Thor's call for help. Here those scenes are staged and played.</p></div>
+  </article>
+  <article>
+    <img loading="lazy" src="img/kheb.webp" width="1600" height="900" alt="O'Neill and Teal'c in front of a carved stone wall">
+    <div><h2>New faces, new surfaces</h2><p>People have new heads, hair and clothes. Ground, rock and plants come from free scans, and an AI model on your graphics card repaints the rest up to four times larger.</p></div>
+  </article>
+</section>
+
+<section class="shots" aria-labelledby="sh-h">
+  <div class="band"><h2 id="sh-h">Through the gate</h2><p class="arrows"><button type="button" id="back" aria-label="Previous pictures">&#8592;</button><button type="button" id="next" aria-label="More pictures">&#8594;</button></p></div>
+  <ul id="strip" tabindex="0" aria-label="Screenshots">
+    <li><img loading="lazy" src="img/flagship.webp" width="1600" height="900" alt="The mothership of Anubis above a planet"><p>The mothership of Anubis</p></li>
+    <li><img loading="lazy" src="img/zat.webp" width="1600" height="900" alt="First person view of a Zat hitting a Jaffa in the jungle"><p>A Zat in first person</p></li>
+    <li><img loading="lazy" src="img/temple.webp" width="1600" height="900" alt="A torchlit temple with a carved green stone floor"><p>Inside the temple</p></li>
+    <li><img loading="lazy" src="img/rings.webp" width="1600" height="900" alt="Transport rings closing around the team"><p>Transport rings</p></li>
+    <li><img loading="lazy" src="img/control.webp" width="1600" height="900" alt="The control room of Stargate Command, with the open gate behind the glass"><p>Stargate Command</p></li>
+    <li><img loading="lazy" src="img/staff.webp" width="1600" height="900" alt="O'Neill with a staff weapon, facing three Jaffa in firelight"><p>A staff weapon fight</p></li>
+    <li><img loading="lazy" src="img/city.webp" width="1600" height="900" alt="A fight in a sunlit stone city"><p>Under fire in a stone city</p></li>
+    <li><img loading="lazy" src="img/hatak.webp" width="1600" height="900" alt="O'Neill and Teal'c fighting in green light aboard a ship"><p>A fight aboard a ship</p></li>
+    <li><img loading="lazy" src="img/crystal.webp" width="1600" height="900" alt="O'Neill and Teal'c in a tunnel of crystal columns"><p>Among crystal columns</p></li>
+  </ul>
+</section>
+
+<section class="band missions" id="missions" aria-labelledby="mi-h">
+  <div class="head"><h2 id="mi-h">21 missions</h2>
+  <p>Fourteen use the maps, scripts, voices and music of 2005. Seven had no map in that build and were designed for this remake. There is also a prologue, a tutorial at Stargate Command, and Crystal Cave, where you hold out against waves of Jaffa.</p></div>
+  <fieldset class="pick"><legend>Show missions</legend>
+    <label><input type="radio" name="from" value="all" checked><span>All 21</span></label>
+    <label><input type="radio" name="from" value="old"><span>14 from 2005</span></label>
+    <label><input type="radio" name="from" value="new"><span>7 new</span></label>
+  </fieldset>
+  <ol id="list">
+    <li class="new"><h3>Replicator Attack</h3><p>Replicators are eating Thor's ship from the inside</p></li>
+    <li class="old"><h3>The first piece</h3><p>A dig on a jungle world, and what lies under it</p></li>
+    <li class="new"><h3>The Silent Ship</h3><p>An Asgard laboratory that no longer answers</p></li>
+    <li class="old"><h3>The second piece</h3><p>Cover the Humvee from the heights</p></li>
+    <li class="new"><h3>Reetou Infiltration</h3><p>Somebody is in the base whom nobody can see</p></li>
+    <li class="new"><h3>The Alpha Site</h3><p>The refuge has to be emptied before it falls</p></li>
+    <li class="old"><h3>The third piece</h3><p>An abandoned city and its catacombs</p></li>
+    <li class="new"><h3>Siege of Hebridan</h3><p>A city of towers under a mothership</p></li>
+    <li class="new"><h3>The Free Jaffa</h3><p>A hidden camp of rebels has been found</p></li>
+    <li class="old"><h3>Kelowna Invasion</h3><p>Its depots and mines are under attack</p></li>
+    <li class="new"><h3>Aboard the Ha'tak</h3><p>Through the inside of a mothership</p></li>
+    <li class="old"><h3>The Shipyard</h3><p>Into the shipyard of Anubis</p></li>
+    <li class="old"><h3>Attack on the Tok'ra Base</h3><p>The tunnels of the Tok'ra are falling</p></li>
+    <li class="old"><h3>Looking for Grey</h3><p>And the Haaken are not far</p></li>
+    <li class="old"><h3>The Moon Base</h3><p>Undo what Anubis has built on the moon</p></li>
+    <li class="old"><h3>Beta Site Evacuation</h3><p>Get everybody out</p></li>
+    <li class="old"><h3>Attack on the SGC</h3><p>The troops of Anubis are in the mountain</p></li>
+    <li class="old"><h3>Countdown</h3><p>Win the base back before time runs out</p></li>
+    <li class="old"><h3>Assault on Tartarus</h3><p>The fortress of Anubis</p></li>
+    <li class="old"><h3>Retrieving the Artifact</h3><p>Back on the world of the shipyard</p></li>
+    <li class="old"><h3>The Haaken Ship</h3><p>The end of the Haaken</p></li>
+  </ol>
+</section>
+
+<section class="band textures" id="textures" aria-labelledby="te-h">
+  <div>
+    <h2 id="te-h">Pick how fine it gets</h2>
+    <p class="lead">The setup measures your PC and tells you how long each level takes before it starts.</p>
+    <fieldset class="levels"><legend>Texture level</legend>
+      <label><input type="radio" name="level" value="quick"><span><b>Quick</b> 23 GB when done. Soft up close, for playing soon.</span></label>
+      <label><input type="radio" name="level" value="high" checked><span><b>High, suggested</b> 24 GB when done. An AI model paints every texture finer.</span></label>
+      <label><input type="radio" name="level" value="full"><span><b>Full</b> 36 GB when done. What you see close up is in 4K. Best left overnight.</span></label>
+    </fieldset>
+  </div>
+  <img id="wall" loading="lazy" src="img/level-high.webp" width="900" height="500" alt="A painted temple wall with High textures">
+</section>
+
+<section class="band build" aria-labelledby="bu-h">
+  <h2 id="bu-h">Your PC builds the game</h2>
+  <ol>
+    <li><h3>Show it your copy</h3><p>The December 2005 build, as a .7z or .zip archive or an unpacked folder.</p></li>
+    <li><h3>Choose</h3><p>Pick the texture level and the missions. The start of the story is always built, and you can add the rest later.</p></li>
+    <li><h3>Let it work</h3><p>It takes from about an hour to most of a day. Stop whenever you like, and it goes on where it was.</p></li>
+    <li><h3>Press Play</h3><p>The game looks for a newer version when it starts, and offers it in the main menu.</p></li>
+  </ol>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+<section class="band alpha" aria-labelledby="al-h">
+  <h2 id="al-h">This is a very early alpha</h2>
+  <ul>
+    <li>Expect bugs, and missions that can get stuck. Not every one has been played from start to end by a person.</li>
+    <li>It is made on Linux. A whole build hasn't yet been run to the end on Windows.</li>
+    <li>It was tested on one PC, with a Ryzen 9 5900X and a Radeon RX 6600.</li>
+    <li>Your progress may not carry over between versions.</li>
+  </ul>
+</section>
+
+<section class="band download" id="download" aria-labelledby="dl-h">
+  <div class="head"><h2 id="dl-h">Download the setup</h2><p id="ver">The newest version is on GitHub.</p></div>
+  <div class="files">
+    <a data-os="windows" data-file="-setup.exe" href="https://github.com/jkoehler11/sg1-reimagined/releases/latest"><b>Windows</b><span>Windows 10 or 11, 64-bit. It isn't signed, so Windows may warn: More info, Run anyway.</span><i></i></a>
+    <a data-os="linux" data-file="-setup-x86_64.AppImage" href="https://github.com/jkoehler11/sg1-reimagined/releases/latest"><b>Linux</b><span>AppImage for 64-bit Linux with glibc 2.35 or newer. Allow it to run first.</span><i></i></a>
+    <a data-file="-setup-amd64.deb" href="https://github.com/jkoehler11/sg1-reimagined/releases/latest"><b>Debian and Ubuntu</b><span>A .deb package for your package manager.</span><i></i></a>
+  </div>
+  <div class="need">
+    <h3>What you need</h3>
+    <ul>
+      <li><b>Your own copy of the December 2005 build.</b> No file of the original game is in the download. Please don't ask for them on GitHub.</li>
+      <li>16 GB of memory, and 26 to 53 GB of free disk space while all missions build. Fewer missions need less.</li>
+      <li>A graphics card with Vulkan 1.2. Without one, only Quick textures can be built.</li>
+      <li>An internet connection while it builds, for about 2 GB of free scans and tools.</li>
+    </ul>
+    <p><a href="https://github.com/jkoehler11/sg1-reimagined/blob/main/docs/INSTALLING.md">Every step of the setup</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <img src="img/icon.png" alt="" width="72" height="72" loading="lazy">
+  <ul>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined">Source code on GitHub</a></li>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined/blob/main/docs/PLAYING.md">Controls and settings</a></li>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a></li>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined/issues/new/choose">Report a problem</a></li>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined/blob/main/CREDITS.md">Credits</a></li>
+    <li><a href="https://github.com/jkoehler11/sg1-reimagined/releases">All releases</a></li>
+  </ul>
+  <p class="fine">An unofficial, non-commercial fan project. It has nothing to do with the owners of Stargate or of the 2005 game, to whom the names and everything converted from the original belong. The code is under the PolyForm Noncommercial licence.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
